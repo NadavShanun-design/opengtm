@@ -19,6 +19,9 @@ entry point. (Built by [Chronos](https://chronos.ro).)
 - One-file bundle (paste anywhere): [`dist/opengtm.md`](dist/opengtm.md).
 - Or run the bundled **MCP server** (`mcp/server.mjs`) and load skills as MCP
   resources/prompts/tools. Per-runtime recipes: [`INTEGRATE.md`](INTEGRATE.md).
+- To check a cold email or LinkedIn draft, call MCP tool `lint_outreach` or run
+  `node tools/lint-outreach.mjs`. The 0-100 score is a heuristic, not a predicted
+  reply rate.
 
 ## The skills
 

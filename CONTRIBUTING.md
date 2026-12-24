@@ -32,6 +32,9 @@ Thanks for helping make OpenGTM better.
 node tools/build.mjs
 # frontmatter + structure
 node tools/validate-skills.mjs .
+# linter unit tests + MCP smoke (includes lint_outreach)
+node --test
+node tools/mcp-smoke.mjs
 # the Claude Code plugin + marketplace manifest
 claude plugin validate .
 # the MCP server still starts and serves every skill

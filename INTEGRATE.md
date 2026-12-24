@@ -39,9 +39,25 @@ agent's MCP configuration:
 ```
 
 It exposes:
-- **tools**: `list_skills`, `get_skill`, `search_skills`
+- **tools**: `list_skills`, `get_skill`, `search_skills`, `lint_outreach`
 - **resources**: `opengtm://skill/<name>` for each skill
 - **prompts**: one per skill (injects the skill as a message)
+
+`lint_outreach` takes `channel` (`email` or `linkedin`), `body`, and optional
+`subject`. It returns a 0-100 heuristic score plus findings (`ruleId`,
+`severity`, `matchedText`, `fix`, `skill`). The score is a checklist against
+the skills, not a predicted reply rate. The checker is offline and
+deterministic.
+
+CLI (same module, no MCP client required):
+
+```bash
+node tools/lint-outreach.mjs --channel email --subject "SOC 2 hiring" draft.txt
+node tools/lint-outreach.mjs --channel linkedin --json note.txt
+cat draft.txt | node tools/lint-outreach.mjs --channel email --subject "quick question"
+```
+
+Exit `0` pass, `1` fail, `2` usage error.
 
 ## Per-agent recipes
 
