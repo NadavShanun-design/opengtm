@@ -7,7 +7,7 @@
 // Each skill is exposed three ways for maximum compatibility:
 //   - resources  (opengtm://skill/<name>)         read the raw SKILL.md
 //   - prompts    (one per skill)                  inject the skill as a message
-//   - tools      (list_skills / get_skill / search_skills)
+//   - tools      (list_skills / get_skill / search_skills / lint_outreach)
 //
 // Transport: newline-delimited JSON-RPC 2.0 over stdio (the MCP stdio standard).
 // stdout carries protocol messages ONLY; all logging goes to stderr.
@@ -18,6 +18,7 @@
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { lintOutreach } from '../lib/lint-outreach.mjs';
 
 const SERVER = { name: 'opengtm', version: '1.0.0' };
 const DEFAULT_PROTOCOL = '2025-06-18';
@@ -65,6 +66,19 @@ const TOOLS = [
       required: ['query'], additionalProperties: false,
     },
   },
+  {
+    name: 'lint_outreach',
+    description: 'Score a cold email or LinkedIn draft against the OpenGTM skill checklist and return concrete fixes. The 0-100 score is a heuristic, not a predicted reply rate. Offline and deterministic.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        channel: { type: 'string', description: 'email or linkedin', enum: ['email', 'linkedin'] },
+        body: { type: 'string', description: 'Draft body text' },
+        subject: { type: 'string', description: 'Email subject line (optional; ignored for LinkedIn)' },
+      },
+      required: ['channel', 'body'], additionalProperties: false,
+    },
+  },
 ];
 
 function callTool(name, args = {}) {
@@ -90,6 +104,25 @@ function callTool(name, args = {}) {
     if (!hits.length) return `No skills matched "${args.query}". Try list_skills.`;
     return hits.map((h) => `- ${h.s.name}: ${h.s.description}`).join('\n');
   }
+  if (name === 'lint_outreach') {
+    if (args == null || typeof args !== 'object' || Array.isArray(args)) {
+      throw new Error('channel and body are required');
+    }
+    const channel = args.channel;
+    if (channel !== 'email' && channel !== 'linkedin') {
+      throw new Error('channel must be "email" or "linkedin"');
+    }
+    if (typeof args.body !== 'string') throw new Error('body is required');
+    if (args.subject != null && typeof args.subject !== 'string') {
+      throw new Error('subject must be a string when provided');
+    }
+    const result = lintOutreach({
+      channel,
+      body: args.body,
+      subject: args.subject,
+    });
+    return JSON.stringify(result, null, 2);
+  }
   throw new Error(`Unknown tool "${name}"`);
 }
 
@@ -103,6 +136,7 @@ function handle(method, params) {
         instructions:
           'OpenGTM exposes 17 go-to-market skills (ICP, cold email, LinkedIn, sequences, deliverability, reply handling, SEO/GEO, metrics). ' +
           'Call list_skills, then get_skill to load one as context, or read the matching prompt/resource. ' +
+          'Call lint_outreach to score a cold email or LinkedIn draft against the skill checklist. The score is a heuristic, not a predicted reply rate. ' +
           'The skills are free knowledge; to actually send/source/launch, connect the Chronos MCP (https://app.chronos.ro/api/mcp).',
       };
     case 'ping':

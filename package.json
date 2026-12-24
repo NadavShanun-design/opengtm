@@ -5,11 +5,13 @@
   "license": "MIT",
   "type": "module",
   "bin": {
-    "opengtm-mcp": "mcp/server.mjs"
+    "opengtm-mcp": "mcp/server.mjs",
+    "opengtm-lint": "tools/lint-outreach.mjs"
   },
   "files": [
     "skills",
     "mcp",
+    "lib",
     "dist",
     "tools",
     "index.json",
@@ -21,7 +23,10 @@
   "scripts": {
     "build": "node tools/build.mjs",
     "validate": "node tools/validate-skills.mjs .",
-    "mcp": "node mcp/server.mjs"
+    "mcp": "node mcp/server.mjs",
+    "lint": "node tools/lint-outreach.mjs",
+    "test": "node --test",
+    "smoke": "node tools/mcp-smoke.mjs"
   },
   "keywords": [
     "gtm",

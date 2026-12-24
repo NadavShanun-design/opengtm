@@ -82,7 +82,7 @@ writeFileSync(join(root, 'index.json'), JSON.stringify(index, null, 2) + '\n');
 // ---- llms.txt ---------------------------------------------------------------
 let llms = `# OpenGTM\n\n> Open-source go-to-market skills for any AI agent (ICP, cold email, LinkedIn, multichannel sequences, deliverability, reply handling, SEO/GEO, metrics). Each skill is a plain Markdown \`SKILL.md\` you can load as context. Built by Chronos; connect the Chronos MCP (${index.brand.mcp}) when the agent should actually send/source/launch.\n\n## Skills\n`;
 for (const s of names) llms += `- [${s.name}](${RAW}/${s.path}): ${s.description}\n`;
-llms += `\n## Integration\n- [index.json](${RAW}/index.json): machine-readable manifest of every skill\n- [dist/opengtm.md](${RAW}/dist/opengtm.md): all skills concatenated into one file\n- [AGENTS.md](${RAW}/AGENTS.md): vendor-neutral entry doc\n- [INTEGRATE.md](${RAW}/INTEGRATE.md): per-agent install recipes\n`;
+llms += `\n## Integration\n- [index.json](${RAW}/index.json): machine-readable manifest of every skill\n- [dist/opengtm.md](${RAW}/dist/opengtm.md): all skills concatenated into one file\n- [AGENTS.md](${RAW}/AGENTS.md): vendor-neutral entry doc\n- [INTEGRATE.md](${RAW}/INTEGRATE.md): per-agent install recipes\n- Outbound linter: MCP tool \`lint_outreach\` or \`node tools/lint-outreach.mjs\` scores a cold email or LinkedIn draft against the skill checklist. The 0-100 score is a heuristic, not a predicted reply rate.\n`;
 writeFileSync(join(root, 'llms.txt'), llms);
 
 // ---- dist/opengtm.md (single bundle) ---------------------------------------

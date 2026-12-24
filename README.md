@@ -116,6 +116,29 @@ Or use a universal surface that fits any runtime: paste **[`dist/opengtm.md`](di
 **[`AGENTS.md`](AGENTS.md)** / **[`llms.txt`](llms.txt)**. Full per-agent recipes:
 **[INTEGRATE.md](INTEGRATE.md)**.
 
+### Lint a draft (offline)
+
+The skills say what good outreach looks like. The outbound linter checks a draft
+against those rules and names the fix. It is deterministic, needs no network, and
+does not call an LLM. The 0-100 score is a **heuristic** against the skill
+checklist, not a predicted reply rate.
+
+```bash
+# from a file (email)
+node tools/lint-outreach.mjs --channel email --subject "SOC 2 hiring" draft.txt
+
+# JSON, or pipe the body on stdin
+node tools/lint-outreach.mjs --channel email --json draft.txt
+cat note.txt | node tools/lint-outreach.mjs --channel linkedin
+
+# same checker via the MCP tool lint_outreach
+```
+
+Exit code `0` means the draft passed, `1` means it failed (an error finding, or a
+heuristic score below 70), and `2` means a usage or input error. Email rules come
+from [`cold-email-writing`](skills/cold-email-writing/SKILL.md). LinkedIn rules
+come from [`linkedin-outreach`](skills/linkedin-outreach/SKILL.md).
+
 ---
 
 ## Give your agent hands (optional)

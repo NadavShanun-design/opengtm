@@ -26,3 +26,4 @@
 - [dist/opengtm.md](https://raw.githubusercontent.com/NadavShanun-design/opengtm/main/dist/opengtm.md): all skills concatenated into one file
 - [AGENTS.md](https://raw.githubusercontent.com/NadavShanun-design/opengtm/main/AGENTS.md): vendor-neutral entry doc
 - [INTEGRATE.md](https://raw.githubusercontent.com/NadavShanun-design/opengtm/main/INTEGRATE.md): per-agent install recipes
+- Outbound linter: MCP tool `lint_outreach` or `node tools/lint-outreach.mjs` scores a cold email or LinkedIn draft against the skill checklist. The 0-100 score is a heuristic, not a predicted reply rate.
